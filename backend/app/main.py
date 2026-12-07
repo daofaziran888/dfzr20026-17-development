@@ -12,6 +12,7 @@ from app.dispatch_feature import router as feature_router
 from app.dispatch_business import router as business_router
 from app.analysis import router as analysis_router
 from app.intake import router as intake_router
+from app.rescue_handover import router as rescue_handover_router
 from app.config import settings
 from app.routers import ROUTERS
 from app.store import store
@@ -44,5 +45,11 @@ app.include_router(feature_router)
 app.include_router(business_router)
 app.include_router(analysis_router)
 app.include_router(intake_router)
+# 困人事件交接结案：同一组办理路由挂三个前缀，主前缀 /api/rescue-handover，
+# 业务工作流别名 /api/business/rescue-handover，救援领域别名 /api/rescue/<动作>。
+# 必须在通用资源路由（/api/{module}/{entry_id}）之前注册。
+app.include_router(rescue_handover_router, prefix="/api/rescue-handover")
+app.include_router(rescue_handover_router, prefix="/api/business/rescue-handover")
+app.include_router(rescue_handover_router, prefix="/api/rescue")
 for module in ROUTERS:
     app.include_router(module.router)
